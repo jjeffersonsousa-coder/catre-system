@@ -12,7 +12,7 @@ import FooterHotel from '@/components/hotel/FooterHotel'
 
 export default function Home() {
   return (
-    <main className="bg-white">
+    <main className="site bg-white">
       <NavbarHotel />
       <HeroHotel />
       <SobreHotel />

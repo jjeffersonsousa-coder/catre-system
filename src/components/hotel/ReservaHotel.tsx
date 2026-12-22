@@ -67,7 +67,7 @@ export default function ReservaHotel() {
           {/* Left promo */}
           <div className="lg:col-span-2">
             <div
-              className="inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
+              className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
               style={{ color: '#006494', background: '#E8F4F8' }}
             >
               Reserve agora
@@ -261,8 +261,7 @@ export default function ReservaHotel() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 rounded-xl text-white font-bold text-base transition-all hover:opacity-90 disabled:opacity-60 flex items-center justify-center gap-2"
-                  style={{ background: '#006494' }}
+                  className="btn btn-primary w-full disabled:opacity-60" 
                 >
                   {loading
                     ? <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

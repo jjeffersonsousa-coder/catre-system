@@ -61,7 +61,7 @@ export default function FAQHotel() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <div
-            className="inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
+            className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
             style={{ color: '#006494', background: '#E8F4F8' }}
           >
             FAQ

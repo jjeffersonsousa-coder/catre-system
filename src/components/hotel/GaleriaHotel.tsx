@@ -49,7 +49,7 @@ export default function GaleriaHotel() {
       <div className="max-w-7xl mx-auto">
         {/* Título */}
         <div className="text-center mb-10">
-          <div className="inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
+          <div className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
             style={{ color: '#006494', background: '#E8F4F8' }}>
             Galeria
           </div>

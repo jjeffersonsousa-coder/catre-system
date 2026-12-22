@@ -27,10 +27,36 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--light-bg);
   color: var(--prussian-blue);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   margin: 0;
 }
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--carolina-blue); border-radius: 3px; }
+
+/* ===== Design system do site público ===== */
+.site { --ink: #0E1F2E; --muted: #5B6B7A; --line: #E6ECF1; --sand: #F6F3EE; }
+.site h1, .site h2, .site h3 { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.015em; font-weight: 600; }
+.site section { scroll-margin-top: 72px; }
+
+/* Selo de seção: texto simples com linha, sem "pílula" */
+.site span.eyebrow, .site div.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: #006494; background: none !important; padding: 0 !important; border-radius: 0 !important;
+}
+.site .eyebrow::before { content: ''; width: 28px; height: 2px; background: #F97316; display: inline-block; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 15px;
+  padding: 14px 28px; border-radius: 999px; transition: transform .2s, box-shadow .2s, background .2s; cursor: pointer; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: #F97316; color: #fff; box-shadow: 0 10px 28px rgba(249,115,22,.35); }
+.btn-primary:hover { background: #EA6A0E; }
+.btn-ghost { color: #fff; border: 1.5px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); }
+.btn-ghost:hover { background: rgba(255,255,255,.14); }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } html { scroll-behavior: auto; } }

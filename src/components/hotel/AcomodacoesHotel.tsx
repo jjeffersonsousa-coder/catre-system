@@ -41,7 +41,7 @@ export default function AcomodacoesHotel() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div
-            className="inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
+            className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
             style={{ color: '#006494', background: '#E8F4F8' }}
           >
             Acomodações
@@ -100,11 +100,7 @@ export default function AcomodacoesHotel() {
         </div>
 
         <div className="text-center mt-10">
-          <a
-            href="#reserva"
-            className="inline-block px-8 py-3.5 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90"
-            style={{ background: '#006494' }}
-          >
+          <a href="#reserva" className="btn btn-primary">
             Consultar Disponibilidade
           </a>
         </div>

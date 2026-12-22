@@ -54,100 +54,80 @@ export default function HeroHotel() {
   const next = () => setCurrent(c => (c + 1) % slides.length)
 
   return (
-    <section className="relative flex items-center justify-center overflow-hidden" style={{ minHeight: '100vh' }}>
+    <section className="relative flex items-end overflow-hidden" style={{ minHeight: '100svh' }}>
       {/* Slides de foto */}
       {slides.map((slide, i) => (
         <div
           key={i}
-          className="absolute inset-0 transition-opacity duration-1000"
+          className="absolute inset-0 transition-opacity duration-[1400ms]"
           style={{
             opacity: i === current ? 1 : 0,
             backgroundImage: `url('${slide.foto}')`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
-            backgroundRepeat: 'no-repeat',
+            transform: i === current ? 'scale(1.06)' : 'scale(1)',
+            transition: 'opacity 1.4s ease, transform 8s ease-out',
           }}
         />
       ))}
 
-      {/* Overlay escuro */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(13,31,45,0.55) 0%, rgba(13,31,45,0.65) 60%, rgba(13,31,45,0.8) 100%)' }} />
+      {/* Overlay: escurece embaixo, onde fica o texto */}
+      <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(10,24,36,0.45) 0%, rgba(10,24,36,0.15) 35%, rgba(10,24,36,0.85) 100%)' }} />
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
-        <div
-          className="inline-block px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest mb-6"
-          style={{ background: 'rgba(168,218,220,0.2)', color: '#A8DADC', border: '1px solid rgba(168,218,220,0.3)' }}
-        >
+      {/* Conteúdo alinhado à esquerda */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pb-28 pt-40">
+        <div className="eyebrow fade-up" style={{ color: '#A8DADC' }}>
           Centro Adventista · Itatiaia, RJ
         </div>
 
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight transition-all duration-700"
-          style={{ textShadow: '0 2px 20px rgba(0,0,0,0.5)' }}
-        >
+        <h1 key={current} className="fade-up text-white mt-5 mb-5 max-w-3xl text-5xl sm:text-6xl lg:text-7xl leading-[1.05]">
           {slides[current].title}
         </h1>
 
-        <p className="text-lg md:text-xl mb-10" style={{ color: 'rgba(255,255,255,0.85)' }}>
+        <p key={`s${current}`} className="fade-up text-lg md:text-xl mb-9 max-w-xl" style={{ color: 'rgba(255,255,255,0.88)', animationDelay: '.15s' }}>
           {slides[current].subtitle}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a
-            href="#reserva"
-            className="px-8 py-4 rounded-xl text-white font-bold text-base transition-all hover:opacity-90 hover:scale-105"
-            style={{ background: '#006494', boxShadow: '0 8px 24px rgba(0,100,148,0.5)' }}
-          >
-            Solicitar Reserva
-          </a>
-          <a
-            href="#sobre"
-            className="px-8 py-4 rounded-xl font-semibold text-base transition-all hover:bg-white/10"
-            style={{ color: 'white', border: '2px solid rgba(255,255,255,0.4)' }}
-          >
-            Conhecer o CATRE
-          </a>
+        <div className="flex flex-col sm:flex-row gap-3 mb-14">
+          <a href="#reserva" className="btn btn-primary">Solicitar reserva</a>
+          <a href="#galeria" className="btn btn-ghost">Ver fotos</a>
         </div>
 
-        {/* Stats */}
-        <div className="flex items-center justify-center gap-8 mt-14 flex-wrap">
+        {/* Números */}
+        <div className="flex flex-wrap gap-x-12 gap-y-5 pt-7" style={{ borderTop: '1px solid rgba(255,255,255,0.22)' }}>
           {[
-            { val: '265', label: 'Leitos' },
-            { val: '31', label: 'Quartos e suítes' },
-            { val: 'Itatiaia', label: 'RJ, Brasil' },
+            { val: '265', label: 'leitos' },
+            { val: '31', label: 'quartos e suítes' },
+            { val: '300', label: 'lugares no auditório' },
           ].map(s => (
-            <div key={s.label} className="text-center">
-              <div className="text-2xl font-bold text-white">{s.val}</div>
-              <div className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.55)' }}>{s.label}</div>
+            <div key={s.label}>
+              <div className="text-3xl font-semibold text-white" style={{ fontFamily: 'var(--font-display)' }}>{s.val}</div>
+              <div className="text-xs mt-1 uppercase tracking-wider" style={{ color: 'rgba(255,255,255,0.6)' }}>{s.label}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Arrows */}
-      <button onClick={prev}
-        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center transition-all hover:bg-white/20 z-20"
-        style={{ background: 'rgba(255,255,255,0.12)', color: 'white' }}>
-        <ChevronLeft size={22} />
-      </button>
-      <button onClick={next}
-        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center transition-all hover:bg-white/20 z-20"
-        style={{ background: 'rgba(255,255,255,0.12)', color: 'white' }}>
-        <ChevronRight size={22} />
-      </button>
-
-      {/* Dots */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-20">
-        {slides.map((_, i) => (
-          <button key={i} onClick={() => setCurrent(i)}
-            className="transition-all rounded-full"
-            style={{ width: i === current ? 28 : 8, height: 8, background: i === current ? 'white' : 'rgba(255,255,255,0.4)' }} />
-        ))}
+      {/* Controles */}
+      <div className="absolute bottom-8 right-5 sm:right-8 z-20 flex items-center gap-3">
+        <div className="hidden sm:flex gap-2 mr-3">
+          {slides.map((_, i) => (
+            <button key={i} onClick={() => setCurrent(i)} aria-label={`Foto ${i + 1}`}
+              className="rounded-full transition-all"
+              style={{ width: i === current ? 28 : 8, height: 8, background: i === current ? '#F97316' : 'rgba(255,255,255,0.45)' }} />
+          ))}
+        </div>
+        <button onClick={prev} aria-label="Anterior"
+          className="w-11 h-11 rounded-full flex items-center justify-center transition-all hover:bg-white/25"
+          style={{ background: 'rgba(255,255,255,0.14)', color: 'white', backdropFilter: 'blur(6px)' }}>
+          <ChevronLeft size={20} />
+        </button>
+        <button onClick={next} aria-label="Próxima"
+          className="w-11 h-11 rounded-full flex items-center justify-center transition-all hover:bg-white/25"
+          style={{ background: 'rgba(255,255,255,0.14)', color: 'white', backdropFilter: 'blur(6px)' }}>
+          <ChevronRight size={20} />
+        </button>
       </div>
-
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-24" style={{ background: 'linear-gradient(to top, rgba(255,255,255,0.06), transparent)' }} />
     </section>
   )
 }
