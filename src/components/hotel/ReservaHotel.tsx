@@ -83,7 +83,7 @@ export default function ReservaHotel() {
             <div className="space-y-4">
               {[
                 { icon: Calendar, text: 'Confirmação em até 24h úteis' },
-                { icon: Users, text: 'Capacidade para até 400 pessoas' },
+                { icon: Users, text: 'Hospedagem para até 265 pessoas' },
                 { icon: Mail, text: 'Orçamento personalizado gratuito' },
                 { icon: Phone, text: 'Suporte pelo WhatsApp' },
               ].map(({ icon: Icon, text }) => (

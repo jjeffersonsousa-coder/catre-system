@@ -25,7 +25,7 @@ const categorias = [
     faqs: [
       {
         q: 'Qual é a capacidade máxima do CATRE?',
-        a: 'O CATRE pode acomodar grupos de até 400 pessoas em hospedagem. O auditório principal tem capacidade para 300 pessoas sentadas. Temos ainda salas menores para grupos de 30 a 100 pessoas.',
+        a: 'O CATRE pode acomodar grupos de até 265 pessoas em hospedagem (24 quartos e 7 suítes). O auditório principal tem capacidade para 300 pessoas sentadas. Temos ainda salas menores para grupos de 30 a 100 pessoas.',
       },
       {
         q: 'Há serviço de alimentação?',

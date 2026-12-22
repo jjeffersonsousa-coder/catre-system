@@ -13,7 +13,7 @@ const slides = [
   {
     foto: f('Piscina - 1.jpg'),
     title: 'Natureza & Espiritualidade',
-    subtitle: 'Estrutura completa para grupos de até 400 pessoas em Itatiaia, RJ',
+    subtitle: 'Estrutura completa para grupos de até 265 pessoas em Itatiaia, RJ',
   },
   {
     foto: f('Auditório-1.jpg'),
@@ -113,9 +113,8 @@ export default function HeroHotel() {
         {/* Stats */}
         <div className="flex items-center justify-center gap-8 mt-14 flex-wrap">
           {[
-            { val: '400+', label: 'Capacidade' },
-            { val: '30+', label: 'Anos de história' },
-            { val: '100+', label: 'Eventos por ano' },
+            { val: '265', label: 'Leitos' },
+            { val: '31', label: 'Quartos e suítes' },
             { val: 'Itatiaia', label: 'RJ, Brasil' },
           ].map(s => (
             <div key={s.label} className="text-center">

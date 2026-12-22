@@ -13,8 +13,8 @@ const destaques = [
   },
   {
     icon: Award,
-    title: '30+ anos de história',
-    desc: 'Tradição de excelência em acolhimento e eventos cristãos.',
+    title: 'Tradição e acolhimento',
+    desc: 'Anos de experiência recebendo retiros, treinamentos e eventos cristãos.',
   },
   {
     icon: Shield,
@@ -51,7 +51,7 @@ export default function SobreHotel() {
               <p>
                 Cercado pela exuberante natureza do Parque Nacional do Itatiaia, o CATRE oferece uma
                 infraestrutura completa para retiros espirituais, treinamentos, convenções, acampamentos e
-                eventos institucionais com capacidade para mais de 400 pessoas.
+                eventos institucionais com hospedagem para até 265 pessoas.
               </p>
               <p>
                 Nossa missão é proporcionar um ambiente acolhedor, seguro e inspirador onde grupos possam
