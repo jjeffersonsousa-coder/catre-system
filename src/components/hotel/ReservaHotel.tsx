@@ -24,11 +24,21 @@ export default function ReservaHotel() {
   const set = (field: string, value: string | boolean) =>
     setForm(f => ({ ...f, [field]: value }))
 
+  const [erro, setErro] = useState('')
+  const [honeypot, setHoneypot] = useState('')
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setErro('')
+    if (new Date(form.dataFim) < new Date(form.dataInicio)) {
+      setErro('A data de saída deve ser igual ou posterior à data de chegada.')
+      return
+    }
+    // Anti-spam: robôs preenchem o campo oculto; finge sucesso sem gravar
+    if (honeypot) { setEnviado(true); return }
     setLoading(true)
     const sb = createSupabaseBrowser()
-    await sb.from('reservas').insert({
+    const { error } = await sb.from('reservas').insert({
       nome: form.nome,
       email: form.email,
       telefone: form.telefone,
@@ -43,6 +53,10 @@ export default function ReservaHotel() {
       status: 'pendente',
     })
     setLoading(false)
+    if (error) {
+      setErro('Não foi possível enviar sua solicitação agora. Tente novamente ou fale conosco pelo telefone (24) 3551-1223.')
+      return
+    }
     setEnviado(true)
   }
 
@@ -233,6 +247,16 @@ export default function ReservaHotel() {
                     className="w-full px-4 py-3 rounded-xl bg-white border text-sm outline-none resize-none"
                     style={{ borderColor: '#E5E7EB', color: '#13293D' }} />
                 </div>
+
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
+                  value={honeypot} onChange={e => setHoneypot(e.target.value)}
+                  style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+
+                {erro && (
+                  <div role="alert" className="p-3 rounded-xl text-sm" style={{ background: '#FEF2F2', border: '1px solid #FCA5A5', color: '#B91C1C' }}>
+                    {erro}
+                  </div>
+                )}
 
                 <button
                   type="submit"
