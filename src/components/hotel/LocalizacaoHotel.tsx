@@ -12,7 +12,7 @@ const distancias = [
 
 export default function LocalizacaoHotel() {
   return (
-    <section id="localizacao" className="py-20 px-4" style={{ background: '#F8FAFC' }}>
+    <section id="localizacao" className="py-24 px-5" style={{ background: 'var(--sand)' }}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div
@@ -110,7 +110,7 @@ export default function LocalizacaoHotel() {
               href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-white font-semibold text-sm transition-all hover:opacity-90"
+              className="flex items-center justify-center gap-2 w-full py-3 rounded-full text-white font-semibold text-sm transition-all hover:opacity-90"
               style={{ background: '#006494' }}
             >
               <Navigation size={16} />

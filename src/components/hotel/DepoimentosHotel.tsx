@@ -23,7 +23,7 @@ const depoimentos = [
 
 export default function DepoimentosHotel() {
   return (
-    <section className="py-20 px-4" style={{ background: '#13293D' }}>
+    <section className="py-24 px-5" style={{ background: '#13293D' }}>
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <div

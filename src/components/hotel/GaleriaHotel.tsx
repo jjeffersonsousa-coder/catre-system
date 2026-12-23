@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 
-const f = (name: string) => `/fotos/${encodeURIComponent(name)}`
+import { foto as f } from '@/lib/fotos'
 
 const categorias = [
   { key: 'todos', label: 'Todos' },
@@ -17,6 +17,9 @@ const fotos = [
   { src: f('Auditório - 2.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
   { src: f('Auditório - 3.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
   { src: f('Auditório - 4.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
+  { src: f('Auditório - 5.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
+  { src: f('Auditório - 6.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
+  { src: f('Auditório - 7.jpg'), label: 'Auditório Principal', cat: 'auditorio' },
   { src: f('Auditório Secundário - 1.jpg'), label: 'Auditório Secundário', cat: 'auditorio' },
   { src: f('LED - 1.jpg'), label: 'Painel de LED', cat: 'auditorio' },
   { src: f('Quartos - 1.jpg'), label: 'Acomodações', cat: 'quartos' },
@@ -24,6 +27,9 @@ const fotos = [
   { src: f('Quartos - 3.jpg'), label: 'Acomodações', cat: 'quartos' },
   { src: f('Quartos - 4.jpg'), label: 'Acomodações', cat: 'quartos' },
   { src: f('Quartos - 5.jpg'), label: 'Acomodações', cat: 'quartos' },
+  { src: f('Quartos - 6.jpg'), label: 'Acomodações', cat: 'quartos' },
+  { src: f('Quartos - 7.jpg'), label: 'Acomodações', cat: 'quartos' },
+  { src: f('Quartos - 8.jpg'), label: 'Acomodações', cat: 'quartos' },
   { src: f('Área Externa - 1.jpg'), label: 'Área Externa', cat: 'externo' },
   { src: f('Área Externa - 2.jpg'), label: 'Área Externa', cat: 'externo' },
   { src: f('Área Externa - 3.jpg'), label: 'Área Externa', cat: 'externo' },
@@ -31,9 +37,15 @@ const fotos = [
   { src: f('Área Externa - 5.jpg'), label: 'Área Externa', cat: 'externo' },
   { src: f('Área Externa - 6.jpg'), label: 'Área Externa', cat: 'externo' },
   { src: f('Área Externa - 7.jpg'), label: 'Área Externa', cat: 'externo' },
+  { src: f('Área Externa - 8.jpg'), label: 'Área Externa', cat: 'externo' },
+  { src: f('Área Externa - 9.jpg'), label: 'Área Externa', cat: 'externo' },
+  { src: f('Área Externa - 10.jpg'), label: 'Área Externa', cat: 'externo' },
+  { src: f('Área Externa - 11.jpg'), label: 'Área Externa', cat: 'externo' },
+  { src: f('Quartos - 9.jpg'), label: 'Alojamentos', cat: 'externo' },
   { src: f('Piscina - 1.jpg'), label: 'Piscina', cat: 'lazer' },
   { src: f('Campo - 1.jpg'), label: 'Campo', cat: 'lazer' },
   { src: f('Campo - 2.jpg'), label: 'Campo', cat: 'lazer' },
+  { src: f('Campo - 3.jpg'), label: 'Vista aérea', cat: 'lazer' },
   { src: f('Quadra - 1.jpg'), label: 'Quadra Poliesportiva', cat: 'lazer' },
   { src: f('Refeitório - 1.jpg'), label: 'Refeitório', cat: 'alimentacao' },
 ]
@@ -41,11 +53,12 @@ const fotos = [
 export default function GaleriaHotel() {
   const [catAtiva, setCatAtiva] = useState('todos')
   const [ampliada, setAmpliada] = useState<string | null>(null)
+  const [verTodas, setVerTodas] = useState(false)
 
   const filtradas = catAtiva === 'todos' ? fotos : fotos.filter(foto => foto.cat === catAtiva)
 
   return (
-    <section id="galeria" className="py-20 px-4" style={{ background: '#F8FAFC' }}>
+    <section id="galeria" className="py-24 px-5" style={{ background: '#F8FAFC' }}>
       <div className="max-w-7xl mx-auto">
         {/* Título */}
         <div className="text-center mb-10">
@@ -65,7 +78,7 @@ export default function GaleriaHotel() {
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           {categorias.map(cat => (
             <button key={cat.key} onClick={() => setCatAtiva(cat.key)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold transition-all"
+              className="px-5 py-2 rounded-full text-sm font-semibold transition-all"
               style={{
                 background: catAtiva === cat.key ? '#13293D' : 'white',
                 color: catAtiva === cat.key ? 'white' : '#374151',
@@ -79,12 +92,13 @@ export default function GaleriaHotel() {
 
         {/* Grid de fotos — masonry */}
         <div className="columns-2 md:columns-3 lg:columns-4 gap-3">
-          {filtradas.map((foto, i) => (
+          {(verTodas ? filtradas : filtradas.slice(0, 12)).map((foto, i) => (
             <div key={foto.src + i}
               onClick={() => setAmpliada(foto.src)}
               className="relative rounded-xl overflow-hidden cursor-pointer group mb-3 break-inside-avoid">
               <img
                 src={foto.src}
+                loading="lazy"
                 alt={foto.label}
                 className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 style={{ display: 'block' }}
@@ -96,6 +110,14 @@ export default function GaleriaHotel() {
             </div>
           ))}
         </div>
+
+        {!verTodas && filtradas.length > 12 && (
+          <div className="text-center mt-8">
+            <button onClick={() => setVerTodas(true)} className="btn bg-white" style={{ border: '1px solid var(--line)', color: '#13293D' }}>
+              Ver todas as {filtradas.length} fotos
+            </button>
+          </div>
+        )}
 
         {filtradas.length === 0 && (
           <div className="text-center py-16" style={{ color: '#9CA3AF' }}>Nenhuma foto nesta categoria.</div>

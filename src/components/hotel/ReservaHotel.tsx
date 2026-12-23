@@ -61,7 +61,7 @@ export default function ReservaHotel() {
   }
 
   return (
-    <section id="reserva" className="py-20 px-4 bg-white">
+    <section id="reserva" className="py-24 px-5 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-5 gap-12 items-start">
           {/* Left promo */}

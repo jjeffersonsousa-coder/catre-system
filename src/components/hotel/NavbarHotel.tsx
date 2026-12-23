@@ -26,12 +26,12 @@ export default function NavbarHotel() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled ? 'rgba(255,255,255,0.98)' : 'transparent',
+        background: scrolled || menuOpen ? 'rgba(255,255,255,0.97)' : 'transparent',
         backdropFilter: scrolled ? 'blur(12px)' : 'none',
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.08)' : 'none',
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center h-16 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center h-[72px] gap-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 flex-shrink-0 mr-4">
           <div
@@ -40,11 +40,11 @@ export default function NavbarHotel() {
           >
             ARS
           </div>
-          <div className="hidden sm:block">
-            <div className="font-bold text-sm leading-tight" style={{ color: scrolled ? '#13293D' : 'white' }}>
+          <div>
+            <div className="font-bold text-sm leading-tight" style={{ color: scrolled || menuOpen ? '#13293D' : 'white' }}>
               CATRE Penedo
             </div>
-            <div className="text-xs leading-tight" style={{ color: scrolled ? '#6B7280' : 'rgba(255,255,255,0.7)' }}>
+            <div className="text-xs leading-tight" style={{ color: scrolled || menuOpen ? '#6B7280' : 'rgba(255,255,255,0.7)' }}>
               Associação Rio Sul
             </div>
           </div>
@@ -57,7 +57,7 @@ export default function NavbarHotel() {
               key={link.href}
               href={link.href}
               className="text-sm font-medium transition-colors hover:opacity-70"
-              style={{ color: scrolled ? '#374151' : 'rgba(255,255,255,0.9)' }}
+              style={{ color: scrolled || menuOpen ? '#374151' : 'rgba(255,255,255,0.9)' }}
             >
               {link.label}
             </a>
@@ -69,7 +69,7 @@ export default function NavbarHotel() {
           <a
             href="tel:+552435511223"
             className="hidden md:flex items-center gap-1.5 text-xs font-medium transition-opacity hover:opacity-70"
-            style={{ color: scrolled ? '#006494' : 'rgba(255,255,255,0.85)' }}
+            style={{ color: scrolled || menuOpen ? '#006494' : 'rgba(255,255,255,0.85)' }}
           >
             <Phone size={14} />
             (24) 3551-1223
@@ -78,8 +78,8 @@ export default function NavbarHotel() {
           {/* CTA */}
           <a
             href="#reserva"
-            className="px-5 py-2 rounded-lg text-sm font-semibold text-white transition-all hover:opacity-90"
-            style={{ background: '#006494' }}
+            className="px-5 py-2 rounded-full text-sm font-semibold text-white transition-all hover:opacity-90"
+            style={{ background: '#F97316' }}
           >
             Reservar
           </a>
@@ -87,8 +87,9 @@ export default function NavbarHotel() {
           {/* Hamburger */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menu"
             className="lg:hidden p-2 rounded-lg transition-colors"
-            style={{ color: scrolled ? '#13293D' : 'white' }}
+            style={{ color: scrolled || menuOpen ? '#13293D' : 'white' }}
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>

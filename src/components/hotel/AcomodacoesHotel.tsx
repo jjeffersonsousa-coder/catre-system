@@ -1,108 +1,58 @@
-import { Users, BedDouble, Home, Building2 } from 'lucide-react'
+import { Users } from 'lucide-react'
+import { foto } from '@/lib/fotos'
 
 const acomodacoes = [
   {
-    icon: BedDouble,
+    img: 'Quartos - 6.jpg',
     nome: 'Quartos Coletivos',
-    desc: '24 quartos para grupos, com beliches e camas. Há opções com ar-condicionado e com ventilador, nas alas frente ao campo, lado hotel e lado refeitório.',
+    desc: '24 quartos com beliches. Opções com ar-condicionado ou ventilador, nas alas frente ao campo, lado hotel e lado refeitório.',
     capacidade: '9 a 11 pessoas por quarto',
-    destaque: 'Mais reservado',
-    cor: '#006494',
   },
   {
-    icon: Building2,
+    img: 'Quartos - 8.jpg',
     nome: 'Suítes Departamentais',
-    desc: '4 suítes climatizadas com ar-condicionado, ideais para líderes de departamentos, palestrantes e pequenas equipes.',
+    desc: '4 suítes com ar-condicionado, para líderes de departamentos, palestrantes e pequenas equipes.',
     capacidade: '4 pessoas por suíte',
-    destaque: null,
-    cor: '#4D9FBF',
   },
   {
-    icon: Home,
+    img: 'Quartos - 9.jpg',
     nome: 'Suítes Administração',
-    desc: '3 suítes com ar-condicionado, localizadas na área administrativa, para hóspedes que buscam mais privacidade.',
+    desc: '3 suítes com ar-condicionado na área administrativa, para quem busca mais privacidade.',
     capacidade: '3 pessoas por suíte',
-    destaque: null,
-    cor: '#13293D',
-  },
-  {
-    icon: Users,
-    nome: 'Capacidade Total',
-    desc: 'Somando quartos e suítes, o CATRE hospeda grupos de médio e grande porte em um único lugar, com refeitório e auditório no mesmo espaço.',
-    capacidade: 'Até 265 pessoas',
-    destaque: null,
-    cor: '#A8DADC',
   },
 ]
 
 export default function AcomodacoesHotel() {
   return (
-    <section id="acomodacoes" className="py-20 px-4 bg-white">
+    <section id="acomodacoes" className="py-24 px-5 bg-white">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <div
-            className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
-            style={{ color: '#006494', background: '#E8F4F8' }}
-          >
-            Acomodações
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#13293D' }}>
-            Hospedagem para todos os perfis
-          </h2>
-          <p className="text-base max-w-xl mx-auto" style={{ color: '#6B7280' }}>
-            Diferentes opções de acomodação para atender grupos de todos os tamanhos e orçamentos.
+        <div className="max-w-2xl mb-12">
+          <div className="eyebrow mb-4">Acomodações</div>
+          <h2 className="text-4xl md:text-5xl mb-4" style={{ color: '#13293D' }}>Hospedagem para até 265 pessoas</h2>
+          <p className="text-base" style={{ color: '#6B7280' }}>
+            Quartos e suítes para grupos de todos os tamanhos, no mesmo espaço do auditório e do refeitório.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {acomodacoes.map(({ icon: Icon, nome, desc, capacidade, destaque, cor }) => (
-            <div
-              key={nome}
-              className="rounded-2xl overflow-hidden border flex flex-col transition-all hover:shadow-lg hover:-translate-y-1"
-              style={{ borderColor: '#E5E7EB' }}
-            >
-              {/* Color band */}
-              <div
-                className="h-2"
-                style={{ background: cor }}
-              />
-
-              <div className="p-6 flex flex-col flex-1">
-                {destaque && (
-                  <span
-                    className="inline-block text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-4 w-fit"
-                    style={{ background: '#E8F4F8', color: '#006494' }}
-                  >
-                    {destaque}
-                  </span>
-                )}
-
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: '#F8FAFC' }}
-                >
-                  <Icon size={24} style={{ color: cor }} />
-                </div>
-
-                <h3 className="font-bold text-base mb-3" style={{ color: '#13293D' }}>{nome}</h3>
-                <p className="text-sm leading-relaxed flex-1" style={{ color: '#6B7280' }}>{desc}</p>
-
-                <div
-                  className="mt-5 pt-4 border-t text-xs font-semibold flex items-center gap-1.5"
-                  style={{ borderColor: '#F3F4F6', color: '#374151' }}
-                >
-                  <Users size={13} style={{ color: '#006494' }} />
-                  {capacidade}
-                </div>
+        <div className="grid md:grid-cols-3 gap-8">
+          {acomodacoes.map(({ img, nome, desc, capacidade }) => (
+            <article key={nome} className="group flex flex-col">
+              <div className="overflow-hidden rounded-3xl mb-5 aspect-[4/3]">
+                <img src={foto(img)} alt={nome} loading="lazy"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
               </div>
-            </div>
+              <h3 className="text-2xl mb-2" style={{ color: '#13293D' }}>{nome}</h3>
+              <p className="text-sm leading-relaxed flex-1" style={{ color: '#6B7280' }}>{desc}</p>
+              <div className="mt-4 pt-4 text-sm font-semibold flex items-center gap-2" style={{ borderTop: '1px solid var(--line)', color: '#13293D' }}>
+                <Users size={15} style={{ color: '#F97316' }} />
+                {capacidade}
+              </div>
+            </article>
           ))}
         </div>
 
-        <div className="text-center mt-10">
-          <a href="#reserva" className="btn btn-primary">
-            Consultar Disponibilidade
-          </a>
+        <div className="mt-12">
+          <a href="#reserva" className="btn btn-primary">Consultar disponibilidade</a>
         </div>
       </div>
     </section>

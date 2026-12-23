@@ -2,6 +2,14 @@ import {
   Wifi, Utensils, Waves, Dumbbell, TreePine, Music,
   Mic2, BookOpen, Car, Moon, Coffee, Users
 } from 'lucide-react'
+import { foto } from '@/lib/fotos'
+
+const espacos = [
+  { img: 'Auditório - 6.jpg', nome: 'Auditório', desc: '300 lugares, palco, painel de LED e sonorização.', classe: 'sm:col-span-2 sm:row-span-2' },
+  { img: 'Refeitório - 1.jpg', nome: 'Refeitório', desc: 'Refeições preparadas pela equipe.', classe: 'sm:col-span-2' },
+  { img: 'Piscina - 1.jpg', nome: 'Piscina e quadra', desc: 'Lazer ao ar livre.', classe: '' },
+  { img: 'Campo - 1.jpg', nome: 'Campo', desc: 'Espaço para esportes e dinâmicas.', classe: '' },
+]
 
 const amenidades = [
   { icon: Utensils, label: 'Refeitório' },
@@ -20,42 +28,39 @@ const amenidades = [
 
 export default function AmenidadesHotel() {
   return (
-    <section id="estrutura" className="py-20 px-4" style={{ background: '#F8FAFC' }}>
+    <section id="estrutura" className="py-24 px-5" style={{ background: 'var(--sand)' }}>
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <div
-            className="eyebrow inline-block text-xs font-bold uppercase tracking-widest mb-4 px-3 py-1 rounded-full"
-            style={{ color: '#006494', background: '#E8F4F8' }}
-          >
-            Infraestrutura
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ color: '#13293D' }}>
-            Tudo que você precisa
-          </h2>
-          <p className="text-base max-w-xl mx-auto" style={{ color: '#6B7280' }}>
-            Estrutura completa para que seu evento ou retiro seja inesquecível.
+        <div className="max-w-2xl mb-12">
+          <div className="eyebrow mb-4">Infraestrutura</div>
+          <h2 className="text-4xl md:text-5xl mb-4" style={{ color: '#13293D' }}>Tudo em um só lugar</h2>
+          <p className="text-base" style={{ color: '#6B7280' }}>
+            Estrutura completa para que seu evento ou retiro aconteça sem deslocamentos.
           </p>
         </div>
 
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-          {amenidades.map(({ icon: Icon, label }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center gap-3 p-5 rounded-2xl bg-white border transition-all hover:shadow-md hover:-translate-y-0.5 cursor-default"
-              style={{ borderColor: '#E5E7EB' }}
-            >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center"
-                style={{ background: '#E8F4F8' }}
-              >
-                <Icon size={22} style={{ color: '#006494' }} />
-              </div>
-              <span className="text-xs font-semibold text-center" style={{ color: '#374151' }}>
-                {label}
-              </span>
-            </div>
+        <div className="grid sm:grid-cols-4 auto-rows-[220px] gap-4 mb-10">
+          {espacos.map(e => (
+            <figure key={e.nome} className={`relative overflow-hidden rounded-3xl group ${e.classe}`}>
+              <img src={foto(e.img)} alt={e.nome} loading="lazy"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(10,24,36,0.85), transparent 60%)' }} />
+              <figcaption className="absolute bottom-0 p-5 text-white">
+                <h3 className="text-xl">{e.nome}</h3>
+                <p className="text-sm" style={{ color: 'rgba(255,255,255,0.78)' }}>{e.desc}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
+
+        <ul className="flex flex-wrap gap-2.5">
+          {amenidades.map(({ icon: Icon, label }) => (
+            <li key={label} className="flex items-center gap-2 px-4 py-2.5 rounded-full bg-white text-sm font-medium"
+              style={{ border: '1px solid var(--line)', color: '#374151' }}>
+              <Icon size={16} style={{ color: '#006494' }} />
+              {label}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

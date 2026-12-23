@@ -1,4 +1,5 @@
 import { Award, Heart, TreePine, Shield } from 'lucide-react'
+import { foto } from '@/lib/fotos'
 
 const destaques = [
   {
@@ -25,7 +26,7 @@ const destaques = [
 
 export default function SobreHotel() {
   return (
-    <section id="sobre" className="py-20 px-4 bg-white">
+    <section id="sobre" className="py-24 px-5 bg-white">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Text */}
@@ -59,30 +60,31 @@ export default function SobreHotel() {
               </p>
             </div>
 
-            <a href="#reserva" className="btn btn-primary">
+            <a href="#reserva" className="btn btn-primary mt-8">
               Faça sua Reserva
             </a>
           </div>
 
-          {/* Cards grid */}
+          {/* Fotos */}
           <div className="grid grid-cols-2 gap-4">
-            {destaques.map(({ icon: Icon, title, desc }) => (
-              <div
-                key={title}
-                className="rounded-2xl p-6 border transition-all hover:shadow-md"
-                style={{ borderColor: '#E5E7EB', background: '#FAFAFA' }}
-              >
-                <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
-                  style={{ background: '#E8F4F8' }}
-                >
-                  <Icon size={22} style={{ color: '#006494' }} />
-                </div>
-                <h3 className="font-bold text-sm mb-2" style={{ color: '#13293D' }}>{title}</h3>
-                <p className="text-xs leading-relaxed" style={{ color: '#6B7280' }}>{desc}</p>
-              </div>
-            ))}
+            <img src={foto('Área Externa - 11.jpg')} alt="Vista aérea do CATRE" loading="lazy"
+              className="col-span-2 w-full h-64 sm:h-80 object-cover rounded-3xl" />
+            <img src={foto('Área Externa - 8.jpg')} alt="Pergolado na área externa" loading="lazy"
+              className="w-full h-40 sm:h-52 object-cover rounded-3xl" />
+            <img src={foto('Auditório - 7.jpg')} alt="Evento no auditório" loading="lazy"
+              className="w-full h-40 sm:h-52 object-cover rounded-3xl" />
           </div>
+        </div>
+
+        {/* Destaques */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-16 pt-12" style={{ borderTop: '1px solid var(--line)' }}>
+          {destaques.map(({ icon: Icon, title, desc }) => (
+            <div key={title}>
+              <Icon size={26} strokeWidth={1.6} style={{ color: '#006494' }} />
+              <h3 className="text-lg mt-4 mb-2" style={{ color: '#13293D' }}>{title}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: '#6B7280' }}>{desc}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

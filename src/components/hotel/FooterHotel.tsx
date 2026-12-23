@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Phone, Mail, MapPin, Share2, MessageSquareShare, Globe } from 'lucide-react'
+import { Phone, Mail, MapPin, Globe } from 'lucide-react'
 
 const links = {
   Site: [
@@ -38,7 +38,6 @@ export default function FooterHotel() {
 
             <p className="text-sm leading-relaxed mb-6 max-w-xs" style={{ color: 'rgba(255,255,255,0.55)' }}>
               Centro Adventista de Treinamento — localizado em Penedo, Itatiaia/RJ.
-              Mais de 30 anos promovendo crescimento espiritual e capacitação.
             </p>
 
             <div className="space-y-2.5">
@@ -56,23 +55,10 @@ export default function FooterHotel() {
               </div>
             </div>
 
-            {/* Social */}
-            <div className="flex gap-3 mt-6">
-              {[
-                { Icon: Share2, href: '#' },
-                { Icon: MessageSquareShare, href: '#' },
-                { Icon: Globe, href: 'https://adventistars.org.br' },
-              ].map(({ Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="w-9 h-9 rounded-lg flex items-center justify-center transition-all hover:opacity-80"
-                  style={{ background: 'rgba(255,255,255,0.08)' }}
-                >
-                  <Icon size={17} style={{ color: 'rgba(255,255,255,0.65)' }} />
-                </a>
-              ))}
-            </div>
+            <a href="https://adventistars.org.br" target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 text-sm mt-6 hover:opacity-70" style={{ color: '#A8DADC' }}>
+              <Globe size={15} /> adventistars.org.br
+            </a>
           </div>
 
           {/* Links */}

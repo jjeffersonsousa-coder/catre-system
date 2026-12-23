@@ -57,7 +57,7 @@ export default function FAQHotel() {
   const [aberto, setAberto] = useState<number | null>(null)
 
   return (
-    <section id="faq" className="py-20 px-4 bg-white">
+    <section id="faq" className="py-24 px-5 bg-white">
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <div
